@@ -1,0 +1,18 @@
+{
+  "name": "Copa Pró — Álbum dos Craques",
+  "short_name": "Copa Pró",
+  "description": "Crie seu clube, descubra craques e dispute o campeonato online.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff8e9",
+  "theme_color": "#062b54",
+  "lang": "pt-BR",
+  "categories": ["games", "sports"],
+  "icons": [
+    { "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

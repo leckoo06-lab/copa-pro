@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const html=readFileSync(new URL('../bloco-10-evolucao.html',import.meta.url),'utf8');let groups=0;const test=(name,fn)=>{fn();groups++};
+test('carrega motor de evolucao',()=>assert.match(html,/from '\.\/src\/domain\/evolution-engine\.mjs'/));
+test('sete areas navegaveis',()=>assert.equal((html.match(/class="tab(?: on)?" data-view=/g)??[]).length,7));
+test('partida alimenta progresso',()=>assert.match(html,/completeMatchProgress\(state,catalog/));
+test('treino inicia e coleta',()=>{assert.match(html,/startTraining\(state,catalog/);assert.match(html,/collectTraining\(state,catalog/)});
+test('album e marco colecionavel',()=>{assert.match(html,/id="album"/);assert.match(html,/claimCollectionMilestone/)});
+test('mercado mostra preco e compra',()=>{assert.match(html,/offer\.price/);assert.match(html,/buyMarketPlayer/)});
+test('peneira mostra tres candidatos',()=>{assert.match(html,/3 opções reveladas/);assert.match(html,/chooseScoutingCandidate/)});
+test('explica protecao contra azar',()=>assert.match(html,/Proteção contra azar/));
+test('conquistas e trofeus',()=>{assert.match(html,/claimAchievement/);assert.match(html,/id="trophyRoom"/)});
+test('economia tem ledger e auditoria',()=>{assert.match(html,/id="ledger"/);assert.match(html,/auditEconomy/)});
+test('persistencia versionada local',()=>{assert.match(html,/copa-pro-block10-evolution-v1/);assert.match(html,/serializeEvolutionState/)});
+test('acoes usam requests unicos',()=>assert.match(html,/crypto\.randomUUID\(\)/));
+test('responsivo',()=>assert.match(html,/@media\(max-width:650px\)/));
+console.log(`block10-page: ${groups} contratos da interface validados com sucesso`);

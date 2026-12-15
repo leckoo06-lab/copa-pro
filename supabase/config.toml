@@ -1,0 +1,3 @@
+[functions.account-access]
+# This endpoint serves signed-out users; Turnstile is verified inside the handler.
+verify_jwt = false

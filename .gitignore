@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+*.zip
+*.tar.gz
+.env
+.env.*
+.wrangler/
+.DS_Store
+Thumbs.db
+*.log

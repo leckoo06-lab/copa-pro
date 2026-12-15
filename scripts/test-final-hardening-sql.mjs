@@ -1,0 +1,12 @@
+import assert from'node:assert/strict';import{readFileSync}from'node:fs';const sql=readFileSync(new URL('../supabase/14-fechamento-seguranca.sql',import.meta.url),'utf8');let groups=0;const test=(n,f)=>{f();groups++};
+test('assinatura insegura e removida',()=>{assert.match(sql,/revoke all on function public\.record_stadium_match\(uuid,uuid,text,boolean,text\)/);assert.match(sql,/drop function if exists public\.record_stadium_match\(uuid,uuid,text,boolean,text\)/)});
+test('nova assinatura nao recebe resultado',()=>assert.match(sql,/record_stadium_match\(p_club_id uuid,p_match_id uuid,p_request_id text\)/));
+test('resultado deriva dos gols oficiais',()=>{assert.match(sql,/v_match\.home_goals=v_match\.away_goals/);assert.match(sql,/then 'win' else 'loss'/)});
+test('somente partida concluida',()=>assert.match(sql,/status='completed' for update/));
+test('uma renda por clube e partida',()=>assert.match(sql,/primary key\(club_id,match_id\)/));
+test('pedido repetido devolve resultado',()=>assert.match(sql,/facility_requests where club_id=p_club_id and request_id=p_request_id/));
+test('visitante nao recebe bilheteria',()=>assert.match(sql,/case when v_is_home then greatest/));
+test('derrota nao remove torcedor',()=>assert.match(sql,/when 'draw' then 18 else 8 end/));
+test('renda entra pelo ledger',()=>assert.match(sql,/apply_wallet_entry\(p_club_id,p_request_id,'home_match_income'/));
+test('claims usam RLS e escrita negada',()=>{assert.match(sql,/enable row level security/);assert.match(sql,/revoke insert,update,delete/)});
+console.log(`final-hardening-sql: ${groups} protecoes estruturais validadas com sucesso`);

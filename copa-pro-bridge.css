@@ -1,0 +1,25 @@
+.cp-session-bridge {
+  width: min(1220px, calc(100% - 20px));
+  margin: 10px auto 0;
+  min-height: 46px;
+  padding: 7px 8px 7px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #fff;
+  background: #062b54;
+  border: 2px solid #062b54;
+  box-shadow: 5px 6px 0 rgba(6,43,84,.16);
+  font-family: system-ui, sans-serif;
+}
+.cp-session-identity { min-width: 0; }
+.cp-session-identity small, .cp-session-identity strong { display: block; }
+.cp-session-identity small { color: #8fdcff; font-size: .65rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.cp-session-identity strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .88rem; text-transform: uppercase; }
+.cp-session-return { min-height: 36px; padding: 7px 11px; display: flex; align-items: center; justify-content: center; color: #062b54; background: #ffc21c; border: 2px solid #fff; box-shadow: 0 3px 0 #e82b2d; text-decoration: none; font-size: .72rem; font-weight: 950; text-transform: uppercase; }
+.cp-session-return:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+.cp-save-state { position: fixed; z-index: 9998; right: 12px; bottom: 88px; max-width: min(360px, calc(100% - 24px)); padding: 10px 13px; color: #fff; background: #16885f; border: 2px solid #062b54; box-shadow: 5px 6px 0 rgba(6,43,84,.2); font: 850 .76rem/1.35 system-ui,sans-serif; opacity: 0; transform: translateY(12px); pointer-events: none; transition: .18s ease; }
+.cp-save-state.show { opacity: 1; transform: translateY(0); }
+@media(max-width:560px){.cp-session-bridge{width:calc(100% - 12px);margin-top:6px}.cp-session-identity small{display:none}.cp-session-return{font-size:.65rem}}
+@media(prefers-reduced-motion:reduce){.cp-save-state{transition:none}}

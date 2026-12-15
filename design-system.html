@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2d">
+  <title>Copa Pró — Bloco 01</title>
+  <style>
+    :root{color-scheme:dark;--black:#020a10;--bg:#071b2d;--panel:#0d2638;--panel2:#17364a;--cream:#fff2d7;--muted:#c7bda9;--teal:#19c9b8;--teal-d:#087d77;--orange:#ff6b2c;--orange-d:#a52d0f;--yellow:#ffd24a;--coral:#f14e43;--coral-d:#8a1f24;--display:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;--body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;color:var(--cream);font-family:var(--body);background:radial-gradient(circle at 80% 0,rgba(25,201,184,.12),transparent 28rem),linear-gradient(135deg,transparent 0 48%,rgba(255,107,44,.035) 48% 52%,transparent 52%) 0 0/38px 38px,var(--black)}button{font:inherit;color:inherit}.shell{width:min(1180px,calc(100% - 32px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;border-bottom:1px solid #fff2d729;background:#020a10eb;backdrop-filter:blur(18px)}.topin{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;aspect-ratio:1;display:grid;place-items:center;color:var(--black);background:var(--orange);border:2px solid var(--cream);border-radius:12px 12px 16px 16px;box-shadow:0 4px 0 var(--orange-d),0 8px 18px #0007;font:24px var(--display);transform:skew(-3deg)}.brand strong{display:block;font:22px var(--display);letter-spacing:.06em}.brand span{color:var(--teal);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.approval{padding:8px 12px;color:var(--yellow);border:1px solid #ffd24a99;border-radius:999px;background:#ffd24a14;font-size:11px;font-weight:900;letter-spacing:.12em;white-space:nowrap}
+    main{padding:44px 0 88px}.hero{position:relative;overflow:hidden;padding:clamp(28px,6vw,64px);border:1px solid #fff2d747;border-radius:24px;background:var(--bg);box-shadow:0 8px 0 var(--black),0 24px 60px #0006}.hero:before{content:"";position:absolute;inset:0 0 auto auto;width:47%;height:100%;opacity:.58;background:linear-gradient(145deg,transparent 10%,#19c9b852 10% 18%,transparent 18% 26%,#ff6b2c59 26% 38%,transparent 38%),repeating-linear-gradient(135deg,transparent 0 16px,#ffffff0c 16px 18px);clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}.eyebrow{position:relative;display:flex;align-items:center;gap:8px;margin:0 0 18px;color:var(--teal);font-size:12px;font-weight:950;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:34px;height:5px;background:var(--orange);transform:skew(-22deg)}h1,h2,h3,p{margin-top:0}h1{position:relative;max-width:820px;margin-bottom:18px;font:italic 900 clamp(48px,9vw,104px)/.88 var(--display);letter-spacing:.015em;text-transform:uppercase;text-wrap:balance}h1 em{color:var(--orange);font-style:normal;text-shadow:4px 4px 0 var(--orange-d)}.hero p:not(.eyebrow){position:relative;max-width:650px;margin-bottom:28px;color:#d7dfdf;font-size:clamp(16px,2.5vw,20px);line-height:1.55}.hero-rule{position:relative;display:inline-flex;padding:10px 14px;color:var(--black);background:var(--yellow);border:2px solid var(--cream);border-radius:8px;box-shadow:0 4px 0 #9a6d00;font-weight:950;text-transform:uppercase;transform:rotate(-1deg)}
+    .section{margin-top:56px}.heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid #fff2d729}.kicker{margin-bottom:6px;color:var(--orange);font-size:11px;font-weight:950;letter-spacing:.15em;text-transform:uppercase}h2{margin:0;font:italic clamp(30px,5vw,46px) var(--display);letter-spacing:.03em;text-transform:uppercase}.note{max-width:430px;margin:0;color:var(--muted);font-size:14px;line-height:1.5;text-align:right}
+    .palette{display:grid;grid-template-columns:repeat(7,minmax(110px,1fr));gap:12px;overflow-x:auto;padding:2px 2px 12px}.swatch{min-width:118px;overflow:hidden;border:1px solid #fff2d733;border-radius:14px;background:var(--panel)}.color{height:76px;border-bottom:1px solid #ffffff2e}.swatch div:last-child{padding:12px}.swatch strong{display:block;margin-bottom:4px;font-size:12px}.swatch span{color:var(--muted);font:10px ui-monospace,monospace;text-transform:uppercase}
+    .surface-grid,.button-grid,.action-grid,.rules-grid{display:grid;gap:18px}.surface-grid{grid-template-columns:repeat(4,1fr)}.button-grid{grid-template-columns:repeat(3,1fr)}.action-grid{grid-template-columns:repeat(4,1fr)}.rules-grid{grid-template-columns:1.2fr .8fr}.demo{padding:22px;border:1px solid #fff2d72e;border-radius:16px;background:var(--bg)}.depth{min-height:146px;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border-radius:14px;background:var(--panel)}.depth small{color:var(--teal);font-weight:900;letter-spacing:.1em;text-transform:uppercase}.depth strong{font-size:18px}.d0{border:1px solid #fff2d71a}.d1{border:1px solid #fff2d738;box-shadow:0 2px 0 var(--black)}.d2{border:2px solid #fff2d7a6;box-shadow:0 5px 0 var(--black),0 10px 20px #0005}.d3{color:var(--black);border:2px solid var(--cream);background:var(--orange);box-shadow:0 8px 0 var(--orange-d),0 15px 26px #0007,inset 0 2px #ffffff6b}
+    .cell{min-height:146px;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:22px;border:1px solid #fff2d724;border-radius:14px;background:var(--bg)}.label{color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.btn{--b:var(--orange);--ink:var(--black);--depth:var(--orange-d);width:100%;min-height:58px;display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:14px 20px;color:var(--ink);border:2px solid var(--cream);border-radius:12px;background:var(--b);box-shadow:0 7px 0 var(--depth),0 14px 26px #0007,inset 0 2px #ffffff61,inset 0 -2px #0003;font:italic 20px/1 var(--display);letter-spacing:.055em;text-transform:uppercase;cursor:pointer;transition:.12s;transform:translateY(0);-webkit-tap-highlight-color:transparent}.btn:hover:not(:disabled),.btn.hover{filter:brightness(1.08) saturate(1.05);transform:translateY(-3px);box-shadow:0 10px 0 var(--depth),0 18px 30px #0008,inset 0 2px #ffffff73}.btn:active:not(:disabled),.btn.pressed{filter:brightness(.96);transform:translateY(6px);box-shadow:0 1px 0 var(--depth),0 5px 10px #0007,inset 0 2px #fff3}.btn:focus-visible,.action:focus-visible,.tab:focus-visible,.nav:focus-visible{outline:4px solid var(--yellow);outline-offset:4px}.teal{--b:var(--teal);--depth:var(--teal-d)}.cream{--b:var(--cream);--depth:#8e8169}.dark{--b:var(--panel2);--ink:var(--cream);--depth:var(--black);border-color:var(--teal)}.danger{--b:var(--coral);--ink:#fff;--depth:var(--coral-d)}.small{width:auto;min-height:48px;padding:11px 17px;font-size:17px}.icon{width:58px;flex:0 0 58px;padding:0}.btn svg,.nav svg{width:22px;height:22px;stroke-width:2.5}.btn:disabled{--b:#576675;--ink:#bcc3c7;--depth:#26333c;border-color:#77838b;box-shadow:0 3px 0 var(--depth),inset 0 1px #ffffff26;cursor:not-allowed;transform:translateY(4px)}.states{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.states .cell{min-height:164px}
+    .action{position:relative;min-height:190px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;padding:20px;color:var(--cream);text-align:left;border:2px solid #fff2d7c7;border-radius:16px;background:var(--panel);box-shadow:0 6px 0 var(--black),0 14px 26px #0006,inset 0 2px #ffffff14;cursor:pointer;transition:.12s}.action:hover{border-color:var(--teal);transform:translateY(-3px);box-shadow:0 9px 0 var(--black),0 18px 30px #0007}.action:active{transform:translateY(5px);box-shadow:0 1px var(--black),0 5px 10px #0006}.action.accent{border-color:var(--orange);background:linear-gradient(145deg,var(--panel2),var(--panel))}.badge{width:52px;height:52px;display:grid;place-items:center;color:var(--black);border:2px solid var(--cream);border-radius:13px;background:var(--teal);box-shadow:0 4px 0 var(--teal-d);font-size:24px;font-weight:950}.accent .badge{background:var(--orange);box-shadow:0 4px var(--orange-d)}.action h3{margin:0;font:italic 25px var(--display);letter-spacing:.04em;text-transform:uppercase}.action p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.45}.arrow{position:absolute;right:18px;top:20px;color:var(--yellow);font-size:22px;font-weight:950}
+    .components{display:grid;gap:24px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.status{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid;border-radius:999px;font-size:11px;font-weight:950;letter-spacing:.09em;text-transform:uppercase}.status:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px}.live{color:#ff6a65;background:#f14e431f}.ready{color:#6ee7a8;background:#6ee7a819}.wait{color:var(--yellow);background:#ffd24a17}.tab{min-height:46px;padding:10px 17px;color:var(--muted);border:1px solid #3b5566;border-radius:10px;background:var(--panel);box-shadow:0 3px var(--black);font-weight:900;cursor:pointer}.tab[aria-selected=true]{color:var(--black);border:2px solid var(--cream);background:var(--teal);box-shadow:0 5px var(--teal-d);transform:translateY(-2px)}
+    .navbox{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:10px;border:1px solid #fff2d740;border-radius:18px;background:var(--black)}.nav{min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;color:var(--muted);border:1px solid transparent;border-radius:11px;background:transparent;font-size:9px;font-weight:900;text-transform:uppercase;cursor:pointer}.nav.active{color:var(--black);border:2px solid var(--cream);background:var(--teal);box-shadow:0 4px var(--teal-d);transform:translateY(-3px)}
+    .rules{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:n}.rules li{counter-increment:n;display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:center;padding:14px;border:1px solid #fff2d721;border-radius:12px;background:var(--panel)}.rules li:before{content:"0" counter(n);display:grid;place-items:center;width:42px;height:42px;color:var(--black);border-radius:10px;background:var(--yellow);font:20px var(--display);box-shadow:0 3px #8e6500}.rules strong{display:block;margin-bottom:3px;font-size:14px}.rules span{color:var(--muted);font-size:12px;line-height:1.4}.result{display:flex;flex-direction:column;justify-content:center;padding:28px;color:var(--black);border:3px solid var(--cream);border-radius:18px;background:var(--orange);box-shadow:0 8px var(--orange-d),0 20px 36px #0007,inset 0 3px #ffffff66;transform:rotate(1deg)}.result small{font-weight:950;letter-spacing:.12em;text-transform:uppercase}.result strong{margin:8px 0;font:italic clamp(34px,6vw,58px)/.95 var(--display);text-transform:uppercase}.result p{margin:0;font-weight:750;line-height:1.45}
+    .toast{position:fixed;right:20px;bottom:20px;z-index:50;max-width:calc(100% - 40px);padding:13px 16px;color:var(--black);border:2px solid var(--cream);border-radius:11px;background:var(--yellow);box-shadow:0 5px #8e6500,0 15px 30px #0008;font-weight:900;opacity:0;pointer-events:none;transform:translateY(24px);transition:.2s}.toast.show{opacity:1;transform:none}footer{padding:28px 0;color:var(--muted);border-top:1px solid #fff2d71f;font-size:12px;text-align:center}
+    @media(max-width:920px){.surface-grid,.action-grid{grid-template-columns:repeat(2,1fr)}.button-grid{grid-template-columns:repeat(2,1fr)}.rules-grid{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column;gap:10px}.note{text-align:left}}@media(max-width:620px){.shell{width:calc(100% - 20px)}.topin{min-height:64px}.mark{width:40px}.brand strong{font-size:18px}.approval{padding:7px 9px;font-size:9px}main{padding-top:22px}.hero{padding:26px 20px 30px;border-radius:18px}.hero:before{width:72%;opacity:.34}h1{font-size:clamp(48px,17vw,70px)}.section{margin-top:42px}.surface-grid,.button-grid,.states,.action-grid{grid-template-columns:1fr}.cell,.depth{min-height:128px}.action{min-height:150px}.navbox{gap:4px;padding:7px}.nav{min-height:60px;font-size:8px}.nav svg{width:19px;height:19px}.row .small{flex:1 1 180px}.row .icon{flex:0 0 58px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+  <style id="arena-theme">
+:root {
+  --black: #0b355b;
+  --bg: #ffffff;
+  --panel: #eff8fc;
+  --panel2: #d9eff7;
+  --cream: #ffffff;
+  --muted: #4f6f88;
+  --teal: #175a91;
+  --teal-d: #0b355b;
+  --orange: #ffd447;
+  --orange-d: #b98500;
+  --yellow: #ffd447;
+  --coral: #ef6048;
+  --coral-d: #a33127;
+  --green: #35b85a;
+  --green-d: #147d34;
+}
+
+body {
+  color: var(--black);
+  background:
+    radial-gradient(circle at 82% 0, #ffffff 0, transparent 31rem),
+    linear-gradient(135deg, transparent 0 48%, #175a9109 48% 52%, transparent 52%) 0 0 / 38px 38px,
+    #d9eff7;
+}
+
+.topbar {
+  border-bottom-color: #175a9133;
+  background: #fffffff2;
+  box-shadow: 0 3px 14px #0b355b14;
+}
+
+.mark {
+  color: #ffffff;
+  background: var(--teal);
+  border-color: #ffffff;
+  box-shadow: 0 4px 0 var(--teal-d), 0 8px 18px #0b355b38;
+}
+
+.brand span { color: var(--teal); }
+
+.approval {
+  color: var(--black);
+  border-color: #d2a600;
+  background: var(--yellow);
+  box-shadow: 0 3px 0 var(--orange-d);
+}
+
+.hero {
+  border-color: #175a9166;
+  background: #ffffff;
+  box-shadow: 0 8px 0 #9fcce1, 0 24px 60px #0b355b24;
+}
+
+.hero::before {
+  opacity: .38;
+  background:
+    linear-gradient(145deg, transparent 10%, #175a9129 10% 18%, transparent 18% 26%, #ffd4475c 26% 38%, transparent 38%),
+    repeating-linear-gradient(135deg, transparent 0 16px, #175a910c 16px 18px);
+}
+
+.eyebrow,
+.kicker { color: var(--teal); }
+.eyebrow::before { background: var(--green); }
+h1 em { color: var(--yellow); text-shadow: 4px 4px 0 var(--orange-d); }
+.hero p:not(.eyebrow),
+.note { color: var(--muted); }
+
+.hero-rule {
+  color: var(--black);
+  background: var(--yellow);
+  border-color: #ffffff;
+  box-shadow: 0 4px 0 var(--orange-d);
+}
+
+.heading { border-bottom-color: #175a912e; }
+.swatch { border-color: #175a9142; background: #ffffff; box-shadow: 0 3px 0 #b5d9e9; }
+.color { border-bottom-color: #175a912e; }
+.swatch span,
+.label { color: var(--muted); }
+
+.demo,
+.cell { border-color: #175a9133; background: #ffffff; }
+.depth { background: #eff8fc; }
+.d0 { border-color: #175a9124; }
+.d1 { border-color: #175a9142; box-shadow: 0 2px 0 #b5d9e9; }
+.d2 { border-color: #175a9185; box-shadow: 0 5px 0 #9fcce1, 0 10px 20px #0b355b1f; }
+.d3 {
+  color: #ffffff;
+  border-color: #ffffff;
+  background: var(--green);
+  box-shadow: 0 8px 0 var(--green-d), 0 15px 26px #0b355b38, inset 0 2px #ffffff70;
+}
+
+.btn {
+  --b: var(--green);
+  --ink: #ffffff;
+  --depth: var(--green-d);
+  border-color: #ffffff;
+  box-shadow: 0 7px 0 var(--depth), 0 14px 26px #0b355b35, inset 0 2px #ffffff61, inset 0 -2px #00000021;
+}
+
+.btn:hover:not(:disabled),
+.btn.hover { box-shadow: 0 10px 0 var(--depth), 0 18px 30px #0b355b3d, inset 0 2px #ffffff73; }
+.teal { --b: var(--teal); --depth: var(--teal-d); }
+.cream { --b: #ffffff; --ink: var(--black); --depth: #9fcce1; border-color: #175a9166; }
+.dark { --b: var(--teal); --ink: #ffffff; --depth: var(--teal-d); border-color: #ffffff; }
+.danger { --b: var(--coral); --ink: #ffffff; --depth: var(--coral-d); }
+.btn:disabled { --b: #bfd2dc; --ink: #6f8794; --depth: #8faab8; border-color: #eaf4f8; }
+
+.action {
+  color: var(--black);
+  border-color: #175a916b;
+  background: #ffffff;
+  box-shadow: 0 6px 0 #9fcce1, 0 14px 26px #0b355b29, inset 0 2px #ffffffcc;
+}
+.action:hover { border-color: var(--green); box-shadow: 0 9px 0 #8dcba0, 0 18px 30px #0b355b30; }
+.action.accent { border-color: var(--green); background: #effaf2; }
+.badge { color: #ffffff; border-color: #ffffff; background: var(--teal); box-shadow: 0 4px 0 var(--teal-d); }
+.accent .badge { background: var(--green); box-shadow: 0 4px var(--green-d); }
+.action p { color: var(--muted); }
+.arrow { color: var(--teal); }
+
+.status.live { color: #c53d31; background: #ef604814; }
+.status.ready { color: #147d34; background: #35b85a14; }
+.status.wait { color: #876800; background: #ffd44724; }
+.tab { color: var(--muted); border-color: #175a9159; background: #eff8fc; box-shadow: 0 3px #9fcce1; }
+.tab[aria-selected="true"] { color: #ffffff; border-color: #ffffff; background: var(--teal); box-shadow: 0 5px var(--teal-d); }
+
+.navbox { border-color: #175a9142; background: #eff8fc; }
+.nav { color: var(--muted); }
+.nav.active { color: #ffffff; border-color: #ffffff; background: var(--teal); box-shadow: 0 4px var(--teal-d); }
+
+.rules li { border-color: #175a912e; background: #ffffff; box-shadow: 0 2px 0 #c1dfed; }
+.rules li::before { color: #ffffff; background: var(--teal); box-shadow: 0 3px var(--teal-d); }
+.rules span { color: var(--muted); }
+.result {
+  color: #ffffff;
+  border-color: #ffffff;
+  background: var(--green);
+  box-shadow: 0 8px var(--green-d), 0 20px 36px #0b355b35, inset 0 3px #ffffff66;
+}
+.toast { color: var(--black); border-color: #ffffff; background: var(--yellow); box-shadow: 0 5px var(--orange-d), 0 15px 30px #0b355b38; }
+footer { color: var(--muted); border-top-color: #175a912e; background: #ffffff80; }
+
+</style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></symbol><symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor"/></symbol><symbol id="edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4z" fill="none" stroke="currentColor"/></symbol><symbol id="home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor"/></symbol><symbol id="cal" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor"/></symbol><symbol id="tac" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2" fill="none" stroke="currentColor"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor"/><path d="m8 8 8 8M15 5h4v4M9 19H5v-4" fill="none" stroke="currentColor"/></symbol><symbol id="trade" viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentColor"/></symbol><symbol id="news" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor"/></symbol></svg>
+  <header class="topbar"><div class="shell topin"><div class="brand"><div class="mark">CP</div><div><strong>COPA PRÓ</strong><span>Bloco 01 · Sistema visual</span></div></div><div class="approval">Em aprovação</div></div></header>
+  <main class="shell">
+    <section class="hero"><p class="eyebrow">Fundação visual oficial</p><h1>Fundo escuro.<br><em>Ação que salta.</em></h1><p>O jogador não precisa procurar onde tocar. Os painéis organizam; os botões aparecem na frente, respondem ao toque e deixam cada decisão óbvia.</p><div class="hero-rule">Regra nº 1: clicável tem profundidade</div></section>
+    <section class="section"><div class="heading"><div><p class="kicker">01 · Identidade</p><h2>Paleta oficial</h2></div><p class="note">Poucas cores, cada uma com função. O laranja chama para a ação; o turquesa confirma e orienta.</p></div><div class="palette">
+      <article class="swatch"><div class="color" style="background:#d9eff7"></div><div><strong>Céu da arena</strong><span>#D9EFF7 · Fundo</span></div></article><article class="swatch"><div class="color" style="background:#ffffff"></div><div><strong>Painel branco</strong><span>#FFFFFF · Cards</span></div></article><article class="swatch"><div class="color" style="background:#175a91"></div><div><strong>Azul arena</strong><span>#175A91 · Sistema</span></div></article><article class="swatch"><div class="color" style="background:#35b85a"></div><div><strong>Verde campo</strong><span>#35B85A · Ação</span></div></article><article class="swatch"><div class="color" style="background:#0b355b"></div><div><strong>Azul profundo</strong><span>#0B355B · Texto</span></div></article><article class="swatch"><div class="color" style="background:#ffd447"></div><div><strong>Amarelo jogo</strong><span>#FFD447 · Destaque</span></div></article><article class="swatch"><div class="color" style="background:#ef6048"></div><div><strong>Coral alerta</strong><span>#EF6048 · Perigo</span></div></article>
+    </div></section>
+    <section class="section"><div class="heading"><div><p class="kicker">02 · Hierarquia</p><h2>Escala de profundidade</h2></div><p class="note">Quanto mais importante a ação, mais perto ela parece estar do jogador.</p></div><div class="surface-grid"><article class="depth d0"><small>Nível 0</small><strong>Fundo da tela</strong><span>Não interativo</span></article><article class="depth d1"><small>Nível 1</small><strong>Painel de informação</strong><span>Organiza conteúdo</span></article><article class="depth d2"><small>Nível 2</small><strong>Card clicável</strong><span>Borda + sombra média</span></article><article class="depth d3"><small>Nível 3</small><strong>Ação principal</strong><span>Borda + relevo máximo</span></article></div></section>
+    <section class="section"><div class="heading"><div><p class="kicker">03 · Componentes</p><h2>Botões oficiais</h2></div><p class="note">Todos têm no mínimo 48 px, contraste alto, borda clara e uma sombra sólida que funciona como base.</p></div><div class="button-grid"><div class="cell"><span class="label">Ação principal</span><button class="btn js"><svg><use href="#play"/></svg>Jogar agora</button></div><div class="cell"><span class="label">Confirmar / evoluir</span><button class="btn teal js">Confirmar time</button></div><div class="cell"><span class="label">Ação neutra clara</span><button class="btn cream js">Ver detalhes</button></div><div class="cell"><span class="label">Ação secundária</span><button class="btn dark js"><svg><use href="#users"/></svg>Ver elenco</button></div><div class="cell"><span class="label">Ação perigosa</span><button class="btn danger js">Abandonar partida</button></div><div class="cell"><span class="label">Indisponível</span><button class="btn" disabled>Bloqueado · Nível 8</button></div></div></section>
+    <section class="section"><div class="heading"><div><p class="kicker">04 · Resposta</p><h2>O toque é visível</h2></div><p class="note">O botão sobe quando recebe atenção e desce até a base quando é pressionado.</p></div><div class="states"><div class="cell"><span class="label">Normal · 7 px de base</span><button class="btn">Entrar</button></div><div class="cell"><span class="label">Hover / foco · sobe 3 px</span><button class="btn hover">Entrar</button></div><div class="cell"><span class="label">Pressionado · desce 6 px</span><button class="btn pressed">Entrar</button></div></div></section>
+    <section class="section"><div class="heading"><div><p class="kicker">05 · Escala</p><h2>Tamanhos e ícones</h2></div><p class="note">Ícones são simples e funcionais. Emojis não serão usados como interface principal.</p></div><div class="demo components"><div class="row"><button class="btn small js"><svg><use href="#play"/></svg>Partida rápida</button><button class="btn small teal js"><svg><use href="#users"/></svg>Escalar time</button><button class="btn icon dark js" aria-label="Editar"><svg><use href="#edit"/></svg></button></div><div class="row"><span class="status live">Ao vivo · 62:14</span><span class="status ready">Time pronto</span><span class="status wait">Aguardando rival</span></div><div class="row"><button class="tab" aria-selected="true">Geral</button><button class="tab" aria-selected="false">Ataque</button><button class="tab" aria-selected="false">Defesa</button></div></div></section>
+    <section class="section"><div class="heading"><div><p class="kicker">06 · Acesso rápido</p><h2>Cards que parecem clicáveis</h2></div><p class="note">A borda e a sombra aparecem somente quando o card leva para outra ação. Informação pura fica plana.</p></div><div class="action-grid"><button class="action accent js"><span class="arrow">↗</span><span class="badge">⚽</span><span><h3>Próximo jogo</h3><p>Prepare o time para o rival.</p></span></button><button class="action js"><span class="arrow">↗</span><span class="badge">7º</span><span><h3>Ranking</h3><p>Veja sua posição no campeonato.</p></span></button><button class="action js"><span class="arrow">↗</span><span class="badge">11</span><span><h3>Elenco</h3><p>Escale, treine e evolua jogadores.</p></span></button><button class="action js"><span class="arrow">↗</span><span class="badge">★</span><span><h3>Meu clube</h3><p>Brasão, cores, estádio e história.</p></span></button></div></section>
+    <section class="section"><div class="heading"><div><p class="kicker">07 · Orientação</p><h2>Navegação principal</h2></div><p class="note">O item ativo também sobe e recebe cor. Mesmo sem ler, fica claro onde o jogador está.</p></div><div class="demo"><nav class="navbox"><button class="nav active"><svg><use href="#home"/></svg>Central</button><button class="nav"><svg><use href="#cal"/></svg>Partidas</button><button class="nav"><svg><use href="#tac"/></svg>Táticas</button><button class="nav"><svg><use href="#trade"/></svg>Mercado</button><button class="nav"><svg><use href="#news"/></svg>Notícias</button></nav></div></section>
+    <section class="section"><div class="heading"><div><p class="kicker">08 · Padrão obrigatório</p><h2>Regras que ficam</h2></div><p class="note">Estas decisões passam a valer para todos os próximos blocos e telas.</p></div><div class="rules-grid"><ol class="rules"><li><div><strong>Cor + borda + sombra</strong><span>Nunca depender apenas da cor para indicar uma ação.</span></div></li><li><div><strong>Alvo mínimo de 48 px</strong><span>Confortável para crianças, celular e controle por toque.</span></div></li><li><div><strong>Uma ação principal por área</strong><span>O laranja mostra exatamente o próximo passo.</span></div></li><li><div><strong>Texto curto e direto</strong><span>Verbo na frente: jogar, escalar, confirmar, melhorar.</span></div></li><li><div><strong>Resposta imediata</strong><span>Hover sobe; clique desce; foco recebe contorno amarelo.</span></div></li></ol><aside class="result"><small>Resultado do bloco 01</small><strong>Interface com pegada de game</strong><p>Mais viva, mais legível e com profundidade suficiente para separar ação de decoração.</p></aside></div></section>
+  </main>
+  <footer><div class="shell">COPA PRÓ · BLOCO 01 · FUNDAÇÃO VISUAL PARA APROVAÇÃO</div></footer><div class="toast" role="status">Toque reconhecido — profundidade funcionando.</div>
+  <script>const toast=document.querySelector('.toast');let timer;document.querySelectorAll('.js').forEach(x=>x.onclick=()=>{clearTimeout(timer);toast.classList.add('show');timer=setTimeout(()=>toast.classList.remove('show'),1500)});document.querySelectorAll('.tab').forEach(x=>x.onclick=()=>{document.querySelectorAll('.tab').forEach(y=>y.setAttribute('aria-selected','false'));x.setAttribute('aria-selected','true')});document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>{document.querySelectorAll('.nav').forEach(y=>y.classList.remove('active'));x.classList.add('active')});</script>
+</body>
+</html>

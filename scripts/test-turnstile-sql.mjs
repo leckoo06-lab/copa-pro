@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=name=>readFileSync(new URL('../supabase/'+name,import.meta.url),'utf8');
+const prep=read('21-turnstile-preparacao.sql'),cut=read('22-turnstile-corte-final.sql'),history=read('20-hardening-advisor.sql');
+assert.match(prep,/enable row level security/);
+assert.match(prep,/security definer set search_path = ''/);
+assert.match(prep,/pg_advisory_xact_lock/);
+assert.match(prep,/on conflict\(bucket\) do update/g);
+assert.match(prep,/interval '15 minutes'/);
+assert.match(prep,/v_count > 300/);assert.match(prep,/v_count <= 5/);
+assert.match(prep,/return false/);assert.doesNotMatch(prep,/raise exception/i);
+assert.match(prep,/revoke all on function public\.consume_account_access_attempt\(text,text\) from public, anon, authenticated/);
+assert.match(prep,/grant execute on function public\.consume_account_access_attempt\(text,text\) to service_role/);
+assert.doesNotMatch(prep,/revoke[^;]*register_with_recovery/s);
+assert.match(cut,/revoke all on function public\.register\(text,text\), public\.register_with_recovery\(text,text\),\s*public\.reset_password_with_recovery\(text,text,text\) from public, anon, authenticated/);
+assert.doesNotMatch(history,/grant execute[^;]*to anon/s);
+assert.match(read('config.toml'),/\[functions\.account-access\]\s*[\s\S]*verify_jwt = false/);
+console.log('turnstile-sql: contratos estaticos aprovados; execucao PostgreSQL e concorrencia remotas ainda exigem homologacao');

@@ -1,0 +1,17 @@
+{
+  "name": "copa-pro",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 8765",
+    "build": "vite build && node scripts/build-worker.mjs && node scripts/verify-dist.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "check": "npm test && npm run build",
+    "db:bundle": "node scripts/build-supabase-bundle.mjs"
+  },
+  "devDependencies": {
+    "@openai/sites-vite-plugin": "0.2.0",
+    "vite": "8.0.0"
+  }
+}

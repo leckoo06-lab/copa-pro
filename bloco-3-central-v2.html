@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#062b54">
+  <meta name="description" content="Central Copa Pró — gestão de futebol online acessível e estratégica.">
+  <title>Copa Pró — Central Editorial V2</title>
+  <link rel="stylesheet" href="./copa-pro-editorial.css">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7z" fill="currentColor"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0v5l2 3H4l2-3zM10 21h4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="m8 4-5 3 3 5 2-1v10h8V11l2 1 3-5-5-3a4 4 0 0 1-8 0z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+
+  <header class="cp-topbar">
+    <div class="cp-shell cp-head">
+      <div class="club-id">
+        <div class="club-crest" aria-label="Brasão do Turbina FC">CP</div>
+        <div class="club-copy"><strong>TURBINA FC</strong><span>@mister10 · Técnico nível 12</span><div class="xp-line" aria-label="850 de 1200 pontos de experiência"><i></i></div></div>
+      </div>
+      <div class="resources">
+        <div class="resource" data-info="rating"><svg><use href="#i-star"/></svg><small>Rating</small><b>1.250</b></div>
+        <div class="resource energy" data-info="energy"><svg><use href="#i-bolt"/></svg><small>Energia</small><b>8/10</b></div>
+        <button class="notification" type="button" data-detail="notificações"><svg><use href="#i-bell"/></svg><b>3</b><span hidden>Abrir notificações</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cp-shell cp-main">
+    <section class="masthead" aria-labelledby="pageTitle"><h1 class="wordmark" id="pageTitle">COPA <span class="star">★</span><span class="pro">PRÓ</span></h1><div class="album-ribbon">★ Álbum dos Craques · Temporada 1 ★</div></section>
+
+    <section class="context-strip" aria-label="Resumo do campeonato">
+      <article class="context-card position" tabindex="0"><strong class="big">7º</strong><div><b>Sua posição</b><span>Divisão Prata · subiu 2</span></div></article>
+      <article class="context-card season" tabindex="0"><div class="season-line"><span>Temporada 1 · Rodada 6</span><span>12 dias restantes</span></div><div class="progress"><i></i></div></article>
+      <article class="context-card online" tabindex="0"><div><b>142 técnicos</b><span>online agora</span></div></article>
+    </section>
+
+    <section class="match-card match" aria-labelledby="matchHeading">
+      <h2 class="match-title" id="matchHeading">Próximo jogo</h2>
+      <div class="match-art">
+        <img src="./assets/design/players/central-duel-v1.png" alt="Dois capitães juvenis se preparando para a próxima partida">
+        <button class="match-status tag" type="button"><svg width="12" height="12"><use href="#i-calendar"/></svg> Começa em 02:09:29</button>
+        <div class="versus-mark" aria-hidden="true">X</div>
+        <div class="team-label home"><div class="mini-crest">TF</div><div><b>Turbina FC</b><span>Força 78 · Casa</span></div></div>
+        <div class="team-label team away" tabindex="0"><div class="mini-crest">VL</div><div><b>Vila Lunar</b><span>Força 76 · 9º</span></div></div>
+        <div class="schedule-bar"><span><svg><use href="#i-calendar"/></svg> HOJE · 15:00</span><span>ESTÁDIO DA VILA</span></div>
+      </div>
+      <div class="readiness" id="readiness"><i></i><span id="readyText">Escalação precisa de confirmação</span></div>
+    </section>
+
+    <div class="primary-actions">
+      <button class="cp-btn prepare" id="prepareBtn" type="button"><svg><use href="#i-shirt"/></svg>Preparar time</button>
+      <button class="cp-btn rival" id="rivalBtn" type="button"><svg><use href="#i-eye"/></svg>Ver rival</button>
+      <button class="cp-btn play" id="playBtn" type="button"><svg><use href="#i-play"/></svg>Jogar agora</button>
+    </div>
+    <div class="opponent" id="opponent"><div class="rival-badge">VL</div><div><b>Vila Lunar · 9º colocado</b><span>Perde força pelo lado esquerdo. A defesa central é seu ponto forte.</span></div><div class="stars">★★★☆☆</div></div>
+
+    <div class="section-title"><h2>Seu dia no clube</h2><span>Tudo atualizado ao vivo</span></div>
+    <section class="status-grid">
+      <article class="intel-card" tabindex="0" data-detail="objetivos"><h3>Objetivos diários <small>renova em 06:12</small></h3><div class="objective"><b>Jogue 1 partida da liga</b><span>0/1</span><div class="meter" style="--value:0%"><i></i></div></div><div class="objective"><b>Confira o elenco</b><button class="collect" type="button">Coletar</button><div class="meter" style="--value:100%"><i></i></div></div><div class="objective"><b>Vença um rival</b><span>0/1</span><div class="meter" style="--value:0%"><i></i></div></div></article>
+      <article class="intel-card" tabindex="0" data-detail="atividades"><h3>Em andamento</h3><div class="activity-item"><span class="activity-icon">TR</span><div><b>Treino de finalização</b><span>Melhora chutes dos atacantes</span></div><time>01:12:40</time></div><div class="activity-item"><span class="activity-icon green">CT</span><div><b>Centro de Treino Nv. 2</b><span>Obra concluída</span></div><button class="collect" type="button">Coletar</button></div></article>
+      <article class="intel-card" tabindex="0" data-detail="notícias"><h3>Notícias e eventos</h3><div class="news-item"><span class="news-tag">EVENTO</span><div><b>Fim de semana de XP em dobro</b><span>Termina domingo às 23:59</span></div><strong>›</strong></div><div class="news-item"><span class="news-tag blue">LIGA</span><div><b>Nova rodada liberada</b><span>Enfrente o Vila Lunar hoje às 15:00</span></div><strong>›</strong></div></article>
+      <article class="intel-card" tabindex="0" data-detail="clube"><h3>Seu clube hoje</h3><div class="activity-item"><span class="activity-icon">11</span><div><b>Elenco pronto</b><span>11 titulares e 7 reservas disponíveis</span></div><strong>78</strong></div><div class="activity-item"><span class="activity-icon green">$</span><div><b>Finanças saudáveis</b><span>Folha salarial dentro da meta</span></div><strong>+8%</strong></div></article>
+    </section>
+
+    <section class="live-strip" aria-label="Resultados ao vivo"><div class="live-head"><span><b>● AO VIVO</b> · SUB-15 · LIGA DE FUTUROS</span><span>RODADA 6</span></div><div class="score-ticker"><div class="ticker-game">CEF <strong>2 × 1</strong> UNI</div><div class="ticker-game">RBC <strong>0 × 0</strong> AVD</div><div class="ticker-game">EST <strong>3 × 2</strong> HOR</div></div></section>
+
+    <aside class="tip"><div class="tip-num">3/4</div><div><b>Tutorial: prepare, confira e jogue</b><span>O técnico explica força, energia e estilo do rival antes da estreia.</span></div><button class="skip" id="skipBtn" type="button">Pular tutorial</button></aside>
+  </main>
+
+  <div class="pitch-drawer" id="pitchDrawer"><section class="sim-card" role="dialog" aria-modal="true" aria-labelledby="simTitle"><div class="sim-head"><h2 id="simTitle">Partida ao vivo</h2><button class="sim-close" id="simClose" type="button" aria-label="Fechar simulação">×</button></div><div class="pitch-wrap"><div class="pitch-toolbar"><div class="live-label" id="liveLabel">Pré-jogo</div><div class="scoreboard"><span id="homeScore">0</span>–<span id="awayScore">0</span><span class="minute" id="minute">00:00</span></div></div><div class="pitch" id="pitch"><div class="center-circle"></div><div class="box left"></div><div class="box right"></div><span class="player" style="left:9%;top:43%">1</span><span class="player" style="left:25%;top:22%">4</span><span class="player" style="left:25%;top:66%">3</span><span class="player" style="left:41%;top:34%">8</span><span class="player" style="left:44%;top:68%">10</span><span class="player away" style="right:9%;top:43%">1</span><span class="player away" style="right:25%;top:22%">4</span><span class="player away" style="right:25%;top:66%">3</span><span class="player away" style="right:41%;top:34%">8</span><span class="player away" style="right:44%;top:68%">10</span><span class="ball">●</span></div><div class="commentary"><svg><use href="#i-mic"/></svg><span id="commentary">Confirme o time para liberar a partida.</span></div></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Time pronto para entrar em campo!</div>
+
+  <script src="./bloco-3-info.js"></script>
+  <script>
+    const $=id=>document.getElementById(id),toast=$('toast'),pitch=$('pitch'),minute=$('minute'),commentary=$('commentary'),liveLabel=$('liveLabel'),homeScore=$('homeScore'),awayScore=$('awayScore'),playBtn=$('playBtn'),readiness=$('readiness'),readyText=$('readyText'),drawer=$('pitchDrawer');
+    let ready=false,running=false,timer,toastTimer;
+    const showToast=m=>{toast.textContent=m;clearTimeout(toastTimer);toast.classList.add('show');toastTimer=setTimeout(()=>toast.classList.remove('show'),1900)};
+    const closeDrawer=()=>drawer.classList.remove('open');
+    $('prepareBtn').onclick=()=>{ready=true;readiness.classList.add('ready');readyText.textContent='Time confirmado · energia 8/10';commentary.textContent='Tudo pronto. Agora é só entrar em campo!';showToast('Time pronto para entrar em campo!')};
+    $('rivalBtn').onclick=()=>$('opponent').classList.toggle('show');
+    $('skipBtn').onclick=()=>showToast('Tutorial pulado. As dicas continuam disponíveis.');
+    $('simClose').onclick=closeDrawer; drawer.onclick=e=>{if(e.target===drawer)closeDrawer()};
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+    document.querySelectorAll('[data-detail]').forEach(el=>el.addEventListener('click',()=>showToast('Abrindo '+el.dataset.detail+'…')));
+    document.querySelectorAll('.collect').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();btn.textContent='Coletado';btn.disabled=true;showToast('Recompensa adicionada ao clube!')}));
+    playBtn.onclick=()=>{if(running)return;if(!ready){showToast('Primeiro confirme sua escalação.');$('prepareBtn').focus();return}drawer.classList.add('open');running=true;pitch.classList.add('live');liveLabel.textContent='Ao vivo';homeScore.textContent='0';awayScore.textContent='0';let m=0;commentary.textContent='A bola está rolando na Arena do Turbina!';playBtn.textContent='Partida em andamento';timer=setInterval(()=>{m+=3;minute.textContent=String(m).padStart(2,'0')+':00';if(m===12)commentary.textContent='Turbina FC pressiona pelo meio!';if(m===24){homeScore.textContent='1';commentary.textContent='GOOOL! O camisa 10 abre o placar!'}if(m===42)commentary.textContent='Intervalo chegando. O Vila Lunar tenta reagir.';if(m===54){awayScore.textContent='1';commentary.textContent='Vila Lunar empata em cobrança de escanteio.'}if(m===72){homeScore.textContent='2';commentary.textContent='GOOOL! Contra-ataque perfeito: 2 a 1!'}if(m>=90){clearInterval(timer);running=false;pitch.classList.remove('live');liveLabel.textContent='Fim de jogo';commentary.textContent='Vitória do Turbina FC! +24 rating e +120 XP.';playBtn.innerHTML='<svg><use href="#i-play"/></svg>Simular novamente';showToast('Vitória! Você subiu no campeonato.')}},90)};
+  </script>
+  <script src="./copa-pro-shell.js" defer></script>
+</body>
+</html>
+
+

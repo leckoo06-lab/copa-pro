@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const script=readFileSync(new URL('../public/copa-pro-friendly.js',import.meta.url),'utf8');
+let nodes,root,next=0,route;const timers=new Map();
+const element=()=>({textContent:'',innerHTML:'',value:'1',checked:false,disabled:false,classList:{toggle(){}},setAttribute(name,value){this[name]=value}});
+const context={window:{},confirm:()=>true,setTimeout(fn){timers.set(++next,fn);return next},clearTimeout(id){timers.delete(id)},document:{getElementById:()=>root}};
+vm.createContext(context);vm.runInContext(script,context);
+const api=context.window.CopaProFriendly;
+const ctx={escape:String,power:64,club:{name:'Test Club'},badge:()=>'',pitch:()=>'',back:()=>{route='back'},frame(){api.stop();nodes=Object.fromEntries(['friendlyClock','friendlyScore','friendlyPhase','friendlyToggle','friendlyPitch','friendlyShotsUs','friendlyShotsThem','friendlyTargetUs','friendlyTargetThem','friendlyPlanHint','friendlySummary','friendlyGoalsOnly','friendlyLog','friendlySpeed','friendlyExit','friendlyRestart'].map(id=>[id,element()]));const plans=['attack','balance','defend'].map(plan=>({...element(),dataset:{friendlyPlan:plan}}));root={isConnected:true,querySelector:selector=>nodes[selector.slice(1)],querySelectorAll:()=>plans}}};
+function tick(){const entry=timers.entries().next().value;assert.ok(entry);timers.delete(entry[0]);entry[1]()}
+api.mount(ctx);assert.equal(timers.size,0);assert.equal(nodes.friendlyPhase.textContent,'PRÉ-JOGO');
+root.querySelectorAll()[0].onclick();assert.match(nodes.friendlyPlanHint.textContent,/finalizações/);
+nodes.friendlyToggle.onclick();assert.equal(timers.size,1);tick();assert.equal(nodes.friendlyClock.textContent,'03:00');
+nodes.friendlyToggle.onclick();assert.equal(timers.size,0);assert.equal(nodes.friendlyPhase.textContent,'PAUSADO');
+nodes.friendlySpeed.value='4';nodes.friendlySpeed.onchange();assert.equal(timers.size,0);
+nodes.friendlyToggle.onclick();for(let i=0;i<14;i++)tick();assert.equal(nodes.friendlyClock.textContent,'45:00');assert.equal(timers.size,0);
+nodes.friendlyToggle.onclick();for(let i=0;i<15;i++)tick();assert.equal(nodes.friendlyClock.textContent,'90:00');assert.equal(nodes.friendlyToggle.disabled,true);assert.equal(timers.size,0);
+nodes.friendlyGoalsOnly.checked=true;nodes.friendlyGoalsOnly.onchange();
+nodes.friendlyRestart.onclick();assert.equal(nodes.friendlyClock.textContent,'00:00');
+nodes.friendlyToggle.onclick();nodes.friendlyExit.onclick();assert.equal(route,'back');assert.equal(timers.size,0);
+api.mount(ctx);nodes.friendlyToggle.onclick();root.isConnected=false;tick();assert.equal(timers.size,0);
+console.log('friendly-controls: start, pause, speed, tactics, half-time, completion, filter, restart and cleanup passed');

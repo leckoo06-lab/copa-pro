@@ -1,0 +1,12 @@
+import assert from'node:assert/strict';import{readFileSync}from'node:fs';const html=readFileSync(new URL('../bloco-11-estadio.html',import.meta.url),'utf8');let groups=0;const test=(n,f)=>{f();groups++};
+test('carrega motor de instalacoes',()=>assert.match(html,/facilities-engine\.mjs/));
+test('quatro areas renderizadas pelo catalogo',()=>assert.match(html,/Object\.entries\(FACILITY_DEFINITIONS\)/));
+test('orcamento mostra custo tempo e beneficio',()=>{assert.match(html,/quote\.cost/);assert.match(html,/quote\.minutes/);assert.match(html,/quote\.benefit/)});
+test('obra inicia coleta e cancela',()=>{assert.match(html,/startFacilityUpgrade/);assert.match(html,/collectFacilityUpgrade/);assert.match(html,/cancelFacilityUpgrade/)});
+test('partida alimenta torcida e renda',()=>assert.match(html,/completeFacilityMatch/));
+test('beneficios ativos ficam visiveis',()=>assert.match(html,/calculateFacilityBenefits/));
+test('auditoria financeira visivel',()=>assert.match(html,/auditFacilitiesEconomy/));
+test('persistencia local versionada',()=>assert.match(html,/copa-pro-block11-facilities-v1/));
+test('explica ausencia de pay to win',()=>assert.match(html,/bônus competitivo sempre igual a zero/));
+test('interface responsiva',()=>assert.match(html,/@media\(max-width:620px\)/));
+console.log(`block11-page: ${groups} contratos da interface validados com sucesso`);

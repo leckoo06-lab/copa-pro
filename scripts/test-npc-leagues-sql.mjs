@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const sql=readFileSync(new URL('../supabase/26-base-ligas-npcs.sql',import.meta.url),'utf8');
+assert.match(sql,/create schema if not exists league_v2/);
+assert.doesNotMatch(sql,/(?:insert into|update|delete from|alter table) public\.(?:clubs|profiles|season_matches|seasons|season_entries)/i);
+assert.match(sql,/pg_advisory_xact_lock\(260026\)/);
+assert.match(sql,/m\.status<>'scheduled'/);
+assert.match(sql,/p_home_revision is distinct from hr or p_away_revision is distinct from ar/);
+assert.match(sql,/npc_strength is not null/);
+assert.match(sql,/for r in 1\.\.9 loop/);
+assert.match(sql,/for j in 1\.\.5 loop/);
+assert.match(sql,/to service_role/);
+assert.doesNotMatch(sql,/grant execute[^;]*to authenticated/i);
+assert.match(sql,/alter table league_v2\.memberships enable row level security/);
+console.log('npc-leagues-sql: isolated schema, fixed schedule, revision checks and server-only surface passed');

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const saved=new Map();let help,keys;
+const main={querySelector:()=>null,prepend:h=>help=h};
+const context={window:{},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},document:{querySelector:()=>main,createElement(){const nodes={};return{querySelector:k=>nodes[k]??={},addEventListener:(name,fn)=>keys=fn}}}};
+vm.createContext(context);vm.runInContext(read('public/copa-pro-journey.js'),context);
+const bind=()=>context.window.CopaProJourney.bind({user:()=> 'tester',icon:()=>''},'home');
+bind();assert.equal(help.open,true);assert.match(help.innerHTML,/professor-bola-v1.png/);assert.match(help.innerHTML,/role="dialog"/);
+help.querySelector('[data-coach-close]').onclick();assert.equal(help.open,false);
+help.open=true;keys({key:'Escape'});assert.equal(help.open,false);
+help.querySelector('[data-coach-done]').onclick();bind();assert.equal(help.open,false);
+assert.match(read('index.html'),/copa-pro-coach.css/);assert.match(read('public/copa-pro-coach.css'),/position:fixed/);
+assert.match(read('public/sw.js'),/professor-bola-v1.png/);
+const png=readFileSync(new URL('../public/professor-bola-v1.png',import.meta.url));assert.equal(png.readUInt32BE(16),1024);assert.equal(png[25],6,'PNG with alpha');
+console.log('coach-overlay: image, close, Escape, saved acknowledgement and delivery integration passed');

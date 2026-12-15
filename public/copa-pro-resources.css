@@ -1,0 +1,30 @@
+.pro-res button.pro-pill{font:inherit;cursor:pointer;min-height:44px;padding:8px 12px;gap:7px;white-space:nowrap}
+.pro-res button.pro-pill:hover{filter:brightness(1.12)}
+.pro-res button.pro-pill:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hq-side .hq-link,.hq-club-link,.journey-step{font:inherit;background:transparent;border:0;cursor:pointer;color:inherit;min-height:44px}
+.hq-club-link{display:flex;align-items:center;gap:14px;text-align:left;flex:1;min-width:0;padding:0}
+.hq-club-link>div{min-width:0}.hq-club-link .club-title{overflow-wrap:anywhere}
+.hq-club-link .club-badge{flex-shrink:0}
+.hq-side .season-track{display:flex;width:100%;justify-content:space-between;gap:10px;text-align:left;padding:12px 0 0}
+.hq-side .broadcast-strip{width:100%;cursor:pointer;text-align:left;font:inherit;min-height:60px}
+.hq-side .club-power{flex-shrink:0}.journey-step{font-size:9px;font-weight:900;padding:0}
+.hq-side button:focus-visible{outline:3px solid var(--teal,#0db5ac);outline-offset:4px}
+.hq-side button:hover{filter:brightness(1.12)}
+.resource-screen{max-width:960px;margin:auto;padding-bottom:20px}
+.resource-hero{border:2px solid var(--navy,#071b2d);border-radius:18px;background:var(--navy,#071b2d);color:#fff;padding:24px;box-shadow:0 6px 0 var(--teal,#0db5ac)}
+.resource-hero>span{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#80eee4}
+.resource-hero>strong{display:block;font:700 clamp(38px,9vw,64px)/1.15 'Fredoka',sans-serif;margin:8px 0}
+.resource-hero p{margin:8px 0 0;font-size:14px;line-height:1.6}
+.resource-hero progress{width:100%;height:18px;margin-top:14px;accent-color:#11c5b4}
+.resource-gold{background:#ffce44;color:#071b2d;box-shadow:0 6px 0 #df9c1d}
+.resource-gold>span{color:#574312}.resource-gold strong small{font-size:24px}
+.resource-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.resource-screen h2{font:700 22px 'Fredoka',sans-serif;margin:0 0 10px}
+.resource-screen .system-card-body p,.resource-legacy p{font-size:14px;line-height:1.6;color:#36504d}
+.resource-ledger{list-style:none;padding:0;margin:12px 0}
+.resource-entry{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid #ddd7c7}
+.resource-entry small{display:block;margin-top:5px;color:#50615e;font-size:12px}.resource-entry>strong{white-space:nowrap}
+.resource-credit{color:#096441}.resource-debit{color:#a62c1f}
+.resource-legacy{border:1px solid #a4b3ad;border-radius:12px;padding:14px;background:#fffdf6}
+.resource-legacy summary{cursor:pointer;font-weight:800;min-height:28px}
+@media(max-width:560px){.resource-actions{grid-template-columns:1fr}.resource-entry{align-items:flex-start;flex-wrap:wrap}.pro-res button.pro-pill{padding:7px;font-size:12px}.resource-hero{padding:18px}}

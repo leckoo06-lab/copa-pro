@@ -1,0 +1,18 @@
+import assert from'node:assert/strict';import{readFileSync}from'node:fs';const sql=readFileSync(new URL('../supabase/13-social-seguro.sql',import.meta.url),'utf8');let groups=0;const test=(n,f)=>{f();groups++};
+test('codigo de amigo nao expoe email',()=>assert.match(sql,/friend_code text not null unique/));
+test('presenca exata fica privada',()=>{assert.match(sql,/revoke all on public\.player_presence/);assert.match(sql,/presence_bucket text/)});
+test('presenca retorna faixas',()=>{for(const value of ['online','recent','today','week','away'])assert.match(sql,new RegExp(`'${value}'`))});
+test('amizade usa par unico',()=>assert.match(sql,/unique\(user_low,user_high\)/));
+test('bloqueio remove amizade e cancela desafio',()=>{assert.match(sql,/delete from public\.friendships/);assert.match(sql,/status='canceled'/)});
+test('denuncia tem motivos fechados',()=>assert.match(sql,/reason in\('inappropriate_name','impersonation','bullying','spam'\)/));
+test('denuncia guarda snapshot do nick',()=>assert.match(sql,/nick_snapshot text not null/));
+test('rate limit no servidor',()=>{assert.match(sql,/check_social_rate/);assert.match(sql,/rate_limited/)});
+test('sem mensagem livre',()=>assert.ok((sql.match(/good_luck','lets_play','great_match','well_played','nice_team','see_you_next/g)??[]).length>=3));
+test('taticas fechadas',()=>assert.match(sql,/Defensiva','Equilibrada','Ofensiva','Contra-ataque','Pressao/));
+test('desafio exige amizade',()=>assert.match(sql,/raise exception 'friend_required'/));
+test('um desafio ativo por dupla',()=>assert.match(sql,/one_active_friend_challenge_per_pair/));
+test('snapshot de rating impede mudar forca no meio',()=>{assert.match(sql,/home_rating_snapshot/);assert.match(sql,/away_rating_snapshot/)});
+test('tática rival fica escondida',()=>assert.match(sql,/else 'hidden' end/));
+test('amistoso nao muda rating ou moedas',()=>{assert.match(sql,/'rating_change',0/);assert.match(sql,/'coin_reward',0/)});
+test('RLS e escrita por RPC',()=>{assert.ok((sql.match(/enable row level security/gi)??[]).length>=7);assert.match(sql,/revoke insert,update,delete/)});
+console.log(`social-sql: ${groups} protecoes estruturais validadas com sucesso`);

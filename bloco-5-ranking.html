@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eff8f2">
+  <title>Copa Pró — Bloco 05: Ranking e Temporada</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#10251b;background:#eff8f2;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1100px,calc(100% - 24px));margin:18px auto 50px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}.eyebrow{margin:0;color:#187448;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.09em}.top h1{margin:4px 0 5px;font-size:clamp(26px,5vw,44px);line-height:1}.top p:last-child{margin:0;color:#52675c}.status{padding:8px 12px;border:1px solid #9bcbb2;border-radius:999px;background:#fff;color:#187448;font-size:12px;font-weight:800}.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}.panel{background:#fff;border:1px solid #c9ded2;border-radius:16px;box-shadow:0 5px 0 #d6e9de;overflow:hidden}.panel-head{padding:14px 16px;border-bottom:1px solid #dcebe2;display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{margin:0;font-size:17px}.tabs,.filters,.pager,.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #aacbbb;background:#fff;color:#173f2c;border-radius:10px;padding:9px 12px;font-weight:800}.btn:hover,.btn.on{background:#126d42;color:#fff;border-color:#126d42}.btn.primary{background:#1c9a5e;color:#fff;border-color:#147a49}.btn.danger{color:#a93333}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.metric{background:#fff;border:1px solid #c9ded2;border-radius:13px;padding:12px}.metric span{display:block;color:#607369;font-size:12px}.metric b{display:block;font-size:23px;margin-top:3px}.metric small{color:#187448;font-weight:800}.toolbar{padding:12px 16px;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e1ece6}.filters input,.filters select,.match-form input,.match-form select{border:1px solid #aacbbb;background:#fff;border-radius:9px;padding:9px;color:#173f2c}.filters input{min-width:210px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e6efe9;font-size:13px}th{background:#f4faf6;color:#52675c;font-size:11px;text-transform:uppercase;letter-spacing:.05em}tbody tr{cursor:pointer}tbody tr:hover{background:#f2faf5}tbody tr.mine{background:#e7f7ed;font-weight:800}.pos{font-size:17px;font-weight:900}.club b,.club span{display:block}.club span{color:#6b7c72;font-size:11px}.delta.up{color:#087b43}.delta.down{color:#b23636}.zone{font-size:11px;font-weight:900;border-radius:999px;padding:4px 7px;background:#edf3ef}.zone.promotion{color:#087b43;background:#dcf5e6}.zone.relegation{color:#a92c2c;background:#fde3e3}.zone.placement{color:#875d00;background:#fff0be}.footer{padding:12px 16px;display:flex;align-items:center;justify-content:space-between}.side{display:grid;gap:14px;align-content:start}.body{padding:14px 16px}.match-form{display:grid;grid-template-columns:1fr 65px 24px 65px;gap:8px;align-items:end}.match-form label{font-size:11px;color:#607369;font-weight:800}.match-form label:first-child{grid-column:1/-1}.match-form select{width:100%}.match-form input{width:100%;text-align:center;font-size:19px;font-weight:900}.match-form .x{text-align:center;padding-bottom:10px;font-weight:900}.match-form button{grid-column:1/-1}.hint{margin:10px 0 0;color:#64766c;font-size:12px;line-height:1.45}.history{display:grid;gap:8px;max-height:310px;overflow:auto}.event{border:1px solid #dce9e1;border-radius:10px;padding:9px;font-size:12px}.event strong{display:flex;justify-content:space-between;gap:8px}.event span{display:block;color:#65776d;margin-top:3px}.empty{padding:24px;text-align:center;color:#667a6f}.error{padding:10px;border-radius:9px;background:#fde6e6;color:#982c2c;font-size:12px;font-weight:700}.detail{padding:13px;border-top:1px solid #dcebe2;background:#f6fbf8;font-size:13px}.detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}.detail-grid div{background:#fff;padding:8px;border-radius:8px;border:1px solid #dcebe2}.detail-grid small,.detail-grid b{display:block}.detail-grid small{color:#65776d}.technical{margin-top:14px;padding:12px 14px;border:1px dashed #8ebda4;border-radius:12px;color:#496158;font-size:12px;line-height:1.5}@media(max-width:820px){.grid{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}.top{display:block}.status{display:inline-block;margin-top:10px}}@media(max-width:520px){.shell{width:min(100% - 14px,1100px);margin-top:8px}.summary{grid-template-columns:1fr 1fr}.toolbar{display:block}.filters{margin-top:10px}.filters input,.filters select{width:100%;min-width:0}.detail-grid{grid-template-columns:1fr 1fr}}
+  </style>
+  <link rel="stylesheet" href="./copa-pro-shell.css" data-copa-pro-shell>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div><p class="eyebrow">Bloco 05 · bancada técnica</p><h1>Ranking e Temporada</h1><p>Teste classificação, rating, desempates, zonas e histórico antes do design final.</p></div>
+      <span class="status" id="seasonClock">Temporada ativa</span>
+    </header>
+    <section class="summary" id="summary"></section>
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-head"><h2>Classificação</h2><div class="tabs"><button class="btn on" data-mode="rating">Rating</button><button class="btn" data-mode="league">Pontos</button></div></div>
+        <div class="toolbar"><div class="filters"><input id="search" type="search" placeholder="Buscar clube ou técnico"><select id="division"><option>Todas</option><option>Várzea</option><option>Municipal</option><option>Estadual</option><option>Nacional</option><option>Continental</option><option>Mundial</option></select></div><button class="btn" id="reset">Restaurar teste</button></div>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>Clube</th><th>J</th><th>V</th><th>SG</th><th id="mainMetric">Rating</th><th>Situação</th></tr></thead><tbody id="rankingRows"></tbody></table></div>
+        <div id="detail"></div>
+        <footer class="footer"><span id="pageInfo"></span><div class="pager"><button class="btn" id="prev">Anterior</button><button class="btn" id="next">Próxima</button></div></footer>
+      </section>
+      <aside class="side">
+        <section class="panel"><div class="panel-head"><h2>Registrar partida</h2></div><div class="body"><form class="match-form" id="matchForm"><label>Adversário<select id="opponent"></select></label><label>Você<input id="homeGoals" type="number" min="0" max="30" value="2" required></label><div class="x">×</div><label>Rival<input id="awayGoals" type="number" min="0" max="30" value="1" required></label><button class="btn primary" type="submit">Confirmar resultado</button></form><p class="hint">Este console local usa exatamente as regras testadas. No jogo online, somente o servidor poderá confirmar o placar.</p><div id="formError"></div></div></section>
+        <section class="panel"><div class="panel-head"><h2>Histórico de rating</h2></div><div class="body"><div class="history" id="history"></div></div></section>
+      </aside>
+    </div>
+    <div class="technical"><b>Regra de produção:</b> busca e paginação serão feitas pela RPC do Supabase. Resultado, moedas e rating nunca serão enviados como valores confiáveis pelo navegador. A tela apenas solicita e exibe o estado confirmado.</div>
+  </main>
+  <script type="module">
+    import { assignSeasonZones, buildLeagueTable, buildSeasonRanking, createRankingState, getClubRankingSummary, hydrateRankingState, paginateRanking, recordCompletedMatch, selectFairOpponent, serializeRankingState } from './src/domain/ranking-engine.mjs';
+
+    const STORAGE_KEY='copa-pro-ranking-v1';
+    const MY_ID='turbina';
+    const seasonEnd=new Date(Date.now()+12*86400000+6*3600000);
+    const seed=[
+      {id:'aurora',clubName:'Aurora da Serra',nick:'LunaGol',rating:1318,played:7,wins:5,draws:1,losses:1,goalsFor:15,goalsAgainst:7,points:16},
+      {id:'feras',clubName:'Feras FC',nick:'BolaDeOuro',rating:1284,played:7,wins:4,draws:2,losses:1,goalsFor:13,goalsAgainst:7,points:14},
+      {id:'turbina',clubName:'Turbina FC',nick:'Mister10',rating:1250,played:6,wins:4,draws:1,losses:1,goalsFor:12,goalsAgainst:6,points:13},
+      {id:'trovao',clubName:'Trovão Azul',nick:'TheoCraque',rating:1220,played:7,wins:3,draws:2,losses:2,goalsFor:10,goalsAgainst:8,points:11},
+      {id:'vila',clubName:'Vila Nova Geração',nick:'Nina10',rating:1144,played:6,wins:2,draws:2,losses:2,goalsFor:8,goalsAgainst:9,points:8},
+      {id:'maya',clubName:'Clube da Maya',nick:'Maya10',rating:1092,played:6,wins:2,draws:1,losses:3,goalsFor:7,goalsAgainst:11,points:7},
+      {id:'estrela',clubName:'Estrela do Norte',nick:'KaduFC',rating:1030,played:4,wins:1,draws:1,losses:2,goalsFor:5,goalsAgainst:8,points:4},
+      {id:'base',clubName:'Academia Base 10',nick:'CraqueNovo',rating:1010,played:1,wins:1,draws:0,losses:0,goalsFor:2,goalsAgainst:0,points:3}
+    ];
+    let mode='rating',page=1,selectedId=null;
+    const fresh=()=>createRankingState(seed);
+    const load=()=>{try{return hydrateRankingState(JSON.parse(localStorage.getItem(STORAGE_KEY)),seed)}catch{return fresh()}};
+    let state=load();
+    const $=(id)=>document.getElementById(id);
+    const escape=(value)=>String(value).replace(/[&<>'"]/g,(char)=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+    const signed=(value)=>value>0?`+${value}`:String(value);
+    const save=()=>localStorage.setItem(STORAGE_KEY,serializeRankingState(state));
+    const label={promotion:'Promoção',relegation:'Rebaixamento',placement:'Colocação',neutral:'Estável'};
+
+    function currentRows(){
+      if(mode==='league') return buildLeagueTable(state).filter(filterRow).map(row=>({...row,eligible:true,zone:'neutral'}));
+      return assignSeasonZones(buildSeasonRanking(state,{search:$('search').value,division:$('division').value}),{promotionCount:2,relegationCount:2});
+    }
+    function filterRow(row){
+      const needle=$('search').value.trim().toLocaleLowerCase('pt-BR');
+      const division=$('division').value;
+      return (!needle||`${row.clubName} ${row.nick}`.toLocaleLowerCase('pt-BR').includes(needle))&&(division==='Todas'||row.division===division);
+    }
+    function renderSummary(rows){
+      const ranked=assignSeasonZones(buildSeasonRanking(state));
+      const mine=getClubRankingSummary(ranked,MY_ID);
+      $('summary').innerHTML=`<div class="metric"><span>Sua posição</span><b>${mine.position}º</b><small>de ${mine.total} clubes</small></div><div class="metric"><span>Rating</span><b>${mine.rating}</b><small class="delta ${mine.ratingDelta>=0?'up':'down'}">${signed(mine.ratingDelta)} no último jogo</small></div><div class="metric"><span>Divisão</span><b style="font-size:19px">${escape(mine.division)}</b><small>${label[mine.zone]}</small></div><div class="metric"><span>Clubes exibidos</span><b>${rows.length}</b><small>filtro atual</small></div>`;
+    }
+    function renderDetail(rows){
+      const row=rows.find(item=>item.id===selectedId);
+      if(!row){$('detail').innerHTML='';return}
+      $('detail').innerHTML=`<div class="detail"><b>${escape(row.clubName)} · técnico ${escape(row.nick)}</b><div class="detail-grid"><div><small>Campanha</small><b>${row.wins}V ${row.draws}E ${row.losses}D</b></div><div><small>Gols</small><b>${row.goalsFor}–${row.goalsAgainst}</b></div><div><small>Pico</small><b>${row.peakRating}</b></div><div><small>Forma</small><b>${row.form.length?row.form.join(' · '):'sem dados'}</b></div></div></div>`;
+    }
+    function renderTable(){
+      const rows=currentRows();
+      const chunk=paginateRanking(rows,page,5); page=chunk.page;
+      $('mainMetric').textContent=mode==='rating'?'Rating':'Pontos';
+      $('rankingRows').innerHTML=chunk.rows.map(row=>`<tr data-club="${escape(row.id)}" class="${row.id===MY_ID?'mine':''}"><td class="pos">${row.position}º</td><td class="club"><b>${escape(row.clubName)}</b><span>${escape(row.nick)} · ${escape(row.division)}</span></td><td>${row.played}</td><td>${row.wins}</td><td>${signed(row.goalDifference)}</td><td><b>${mode==='rating'?row.rating:row.points}</b>${mode==='rating'?` <span class="delta ${row.ratingDelta>=0?'up':'down'}">${signed(row.ratingDelta)}</span>`:''}</td><td><span class="zone ${row.zone}">${label[row.zone]??'Estável'}</span></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Nenhum clube encontrado.</td></tr>';
+      $('pageInfo').textContent=`Página ${chunk.page} de ${chunk.pages} · ${chunk.total} clubes`;
+      $('prev').disabled=chunk.page<=1; $('next').disabled=chunk.page>=chunk.pages;
+      document.querySelectorAll('[data-club]').forEach(row=>row.onclick=()=>{selectedId=row.dataset.club;renderDetail(rows)});
+      renderDetail(rows); renderSummary(rows);
+    }
+    function renderOpponents(){
+      const suggested=selectFairOpponent(state,MY_ID);
+      const others=Object.values(state.entries).filter(entry=>entry.id!==MY_ID).sort((a,b)=>a.clubName.localeCompare(b.clubName,'pt-BR'));
+      $('opponent').innerHTML=others.map(entry=>`<option value="${escape(entry.id)}" ${entry.id===suggested?.id?'selected':''}>${escape(entry.clubName)} · ${entry.rating}</option>`).join('');
+    }
+    function renderHistory(){
+      const events=state.history.filter(item=>item.clubId===MY_ID).slice().reverse();
+      $('history').innerHTML=events.map(event=>{const rival=state.entries[event.opponentId];return `<div class="event"><strong><span>${escape(rival?.clubName??'Rival')}</span><b class="delta ${event.delta>=0?'up':'down'}">${signed(event.delta)}</b></strong><span>${event.before} → ${event.after} rating</span></div>`}).join('')||'<div class="empty">Registre uma partida para iniciar o histórico.</div>';
+    }
+    function render(){renderTable();renderOpponents();renderHistory()}
+
+    document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{mode=button.dataset.mode;page=1;document.querySelectorAll('[data-mode]').forEach(item=>item.classList.toggle('on',item===button));render()});
+    $('search').oninput=()=>{page=1;renderTable()}; $('division').onchange=()=>{page=1;renderTable()};
+    $('prev').onclick=()=>{page-=1;renderTable()}; $('next').onclick=()=>{page+=1;renderTable()};
+    $('reset').onclick=()=>{state=fresh();page=1;selectedId=null;save();$('formError').innerHTML='';render()};
+    $('matchForm').onsubmit=(event)=>{
+      event.preventDefault(); $('formError').innerHTML='';
+      try{
+        const result=recordCompletedMatch(state,{id:crypto.randomUUID(),homeId:MY_ID,awayId:$('opponent').value,homeGoals:Number($('homeGoals').value),awayGoals:Number($('awayGoals').value)});
+        state=result.state; save(); render();
+      }catch(error){$('formError').innerHTML=`<p class="error">${escape(error.message)}</p>`}
+    };
+    const clock=()=>{const ms=Math.max(0,seasonEnd-Date.now());const days=Math.floor(ms/86400000),hours=Math.floor(ms%86400000/3600000);$('seasonClock').textContent=`Temporada ativa · ${days}d ${hours}h restantes`};
+    clock();setInterval(clock,60000);render();
+  </script>
+  <link rel="stylesheet" href="./copa-pro-competition.css" data-copa-pro-competition>
+  <script type="module" src="./copa-pro-competition-skin.js"></script>
+  <script type="module" src="./copa-pro-shell.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,8 @@
+.audio-settings{background:#fffaf0;color:#071b2d;border:3px solid #071b2d;border-radius:20px;padding:24px;width:min(420px,calc(100vw - 32px));max-height:85vh;overflow:auto;box-sizing:border-box;font-family:inherit}
+.audio-settings::backdrop{background:rgba(7,27,45,.7)}
+.audio-settings h2{font-family:var(--disp);margin:0 0 10px}.audio-settings p{font-size:14px;line-height:1.5}
+.audio-settings label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:800;margin:8px 0}
+.audio-settings input[type=checkbox]{width:22px;height:22px;accent-color:#087c73}.audio-settings input[type=range]{width:100%;min-height:44px;accent-color:#087c73}
+.audio-settings button{min-height:44px;width:100%;border:2px solid #071b2d;border-radius:12px;background:#ffda50;color:#071b2d;font:inherit;font-weight:900;cursor:pointer;padding:10px}
+.audio-settings #audioClose{background:#fff}.audio-settings .audio-note{color:#466058;font-size:12px}.audio-settings :focus-visible{outline:3px solid #087c73;outline-offset:3px}
+.pro-top .pro-res{flex-wrap:wrap;justify-content:flex-end}.pro-top #proSound{color:#fff;font-size:12px;white-space:nowrap;min-width:52px}.pro-top .pro-brand{min-width:0}

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source=readFileSync(new URL('../public/copa-pro-npc-league.js',import.meta.url),'utf8');
+let root,nodes,user='u1',state={enabled:false},calls=[],pending;
+const ctx={user:()=>user,club:()=> 'club1',escape:s=>String(s).replaceAll('<','&lt;'),back(){},frame(){nodes={};root={isConnected:true,innerHTML:'',querySelector:k=>nodes[k]??={},querySelectorAll:()=>[]}},client:()=>({rpc:async(name,args)=>{calls.push([name,args]);if(pending)await pending;return{data:state}}})};
+const runtime={window:{},document:{getElementById:()=>root}};vm.createContext(runtime);vm.runInContext(source,runtime);
+const mount=()=>runtime.window.CopaProNpcLeague.mount(ctx);
+await mount();assert.match(root.innerHTML,/não está liberada/);assert.deepEqual(calls.map(c=>c[0]),['get_my_npc_league']);
+state={enabled:true,joined:false};calls=[];await mount();assert.match(root.innerHTML,/Participar do teste/);assert.equal(calls.length,1);await nodes['[data-join]'].onclick();assert.equal(calls[1][0],'join_my_npc_league');
+state={enabled:true,joined:true,my_slot:1,table:[{slot:1,display_name:'<Club>',kind:'human',played:0,points:0,goal_difference:0}],matches:[]};await mount();assert.match(root.innerHTML,/Classificação/);assert.match(root.innerHTML,/Não paga Gólions nem XP/);
+let release;pending=new Promise(r=>release=r);const p=mount();user='different';release();await p;assert.equal(root.innerHTML,'');
+assert.doesNotMatch(source,/join_shared_championship|\.from\(|\.insert\(|\.update\(/);
+console.log('npc-pilot-ui: read-only entry, explicit enrollment, isolated screen and stale account guard passed');
